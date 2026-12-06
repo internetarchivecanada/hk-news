@@ -7,7 +7,7 @@
   <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
   <key>ThrottleInterval</key><integer>10</integer>
   <key>UserName</key><string>mattb</string>
-  <key>WorkingDirectory</key><string>/opt/services/hk-news-crawl</string>
+  <key>WorkingDirectory</key><string>/opt/services/hk-news</string>
   <key>StandardOutPath</key><string>/opt/services/hk-news/logs/crawl.log</string>
   <key>StandardErrorPath</key><string>/opt/services/hk-news/logs/crawl.err</string>
 </dict></plist>
