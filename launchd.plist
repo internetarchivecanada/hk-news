@@ -8,7 +8,7 @@
   <key>ThrottleInterval</key><integer>10</integer>
   <key>UserName</key><string>mattb</string>
   <key>WorkingDirectory</key><string>/opt/services/hk-news</string>
-  <key>EnvironmentVariables</key><dict><key>PORT</key><string>8460</string></dict>
+  <key>EnvironmentVariables</key><dict><key>PORT</key><string>8451</string></dict>
   <key>StandardOutPath</key><string>/opt/services/hk-news/logs/stdout.log</string>
   <key>StandardErrorPath</key><string>/opt/services/hk-news/logs/stderr.log</string>
 </dict></plist>
