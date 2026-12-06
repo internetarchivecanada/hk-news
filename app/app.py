@@ -225,8 +225,7 @@ def sitemap():
     urls = [base, base + "about", base + "writers"]
     for s in SITES:
         urls.append(base + "?site=" + s)
-        if s != "apple":
-            urls.append(base + "writers?site=" + s)
+        urls.append(base + "writers?site=" + s)
         for y, _n in f["years"].get(s, []):
             urls.append(base + "?site=%s&amp;year=%d" % (s, y))
     body = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \

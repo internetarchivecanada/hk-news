@@ -69,7 +69,7 @@ def apple(h):
             except Exception:
                 pass
             by = [clean_byline(b.get("name")) for b in ((o.get("credits") or {}).get("by") or []) if isinstance(b, dict)]
-            by = [b for b in by if b]
+            by = list(dict.fromkeys(b for b in by if b))
             r["byline"] = "、".join(by) or None
             parts = []
             for e in o.get("content_elements") or []:

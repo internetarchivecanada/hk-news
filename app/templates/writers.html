@@ -5,11 +5,10 @@
 <h1>Writers</h1>
 <p class="lede">Names as printed on the articles read so far. Choose a site.</p>
 <div class="sites">
-{% for k, s in SITES.items() %}{% if k != 'apple' %}
+{% for k, s in SITES.items() %}
  <a class="card{% if site == k %} on{% endif %}" style="--c:var(--{{ k }})" href="writers?site={{ k }}"><span class="nm">{{ s.name }}</span><span class="zh">{{ s.zh }}</span></a>
-{% endif %}{% endfor %}
+{% endfor %}
 </div>
-{% if site == 'apple' %}<p class="note">Apple Daily's saved pages do not carry a writer's name in a field we can read, so it has no writer list.</p>{% endif %}
 <table class="w"><thead><tr><th>Writer</th><th>Articles read</th><th>First</th><th>Last</th></tr></thead><tbody>
 {% for name, n, a, b in rows %}
 <tr><td><a href="./?site={{ site }}&amp;writer={{ name | urlencode }}" lang="zh-HK">{{ name }}</a></td><td>{{ n | n }}</td><td>{{ a }}</td><td>{{ b }}</td></tr>
