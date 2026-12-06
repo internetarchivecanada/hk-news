@@ -112,6 +112,18 @@ def stand(h):
         if cut:
             frag = frag[:cut.start() + 20]
         r["body"] = "\n\n".join(paragraphs(frag))
+    if not r["body"]:   # the late-2021 Next.js template
+        j = h.find('class="ArticleContent_articleContent__')
+        if j >= 0:
+            frag = h[j:]
+            cut = re.search(r'ArticleShareWidget|ArticleDetail_postComment|ArticleTags|RelatedArticle', frag[40:])
+            if cut:
+                frag = frag[:cut.start() + 40]
+            r["body"] = "\n\n".join(paragraphs(frag))
+    if not r["pub_date"]:
+        m = re.search(r'publishedDate[^>]*>\s*(\d{4})/(\d{2})/(\d{2})', h)
+        if m:
+            r["pub_date"] = ok_date("%s-%s-%s" % m.groups())
     if not r["title"]:
         r["title"] = clean((re.search(r"<title>(.*?)</title>", h, re.S) or [None, ""])[1]) or None
     return r

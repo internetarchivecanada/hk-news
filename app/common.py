@@ -51,6 +51,9 @@ CREATE TABLE IF NOT EXISTS articles (
 CREATE INDEX IF NOT EXISTS articles_state_idx ON articles (body_state);
 CREATE INDEX IF NOT EXISTS articles_site_date_idx ON articles (site, pub_date);
 CREATE INDEX IF NOT EXISTS articles_byline_idx ON articles (site, byline) WHERE byline IS NOT NULL;
+CREATE INDEX IF NOT EXISTS articles_todo_idx ON articles
+    ((CASE site WHEN 'stand' THEN 0 WHEN 'citizen' THEN 1 ELSE 2 END), (coalesce(url_date, pub_date)) DESC NULLS LAST, id)
+    WHERE body_state IS NULL;
 CREATE INDEX IF NOT EXISTS articles_tsv_idx ON articles USING gin (tsv);
 """
 
