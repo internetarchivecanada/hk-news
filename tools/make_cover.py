@@ -44,19 +44,19 @@ y += 14
 for ln in wrap_words("Apple Daily, Stand News and Citizen News from Wayback Machine copies: search the words, filter by year and writer, and open each saved page", f(hel, 24), 430):
     d.text((56, y), ln, font=f(hel, 24), fill=(80, 88, 96)); y += 34
 
-x0, cw, gap = 520, 630, 18
+x0, cw, gap = 520, 630, 16
 cy = 70
 for site, date, head in cards:
     c = COL[site]
-    d.rectangle([x0, cy, x0 + cw, cy + 148], fill=(255, 255, 255), outline=(205, 210, 216))
-    d.rectangle([x0, cy, x0 + 10, cy + 148], fill=c)
+    d.rectangle([x0, cy, x0 + cw, cy + 142], fill=(255, 255, 255), outline=(205, 210, 216))
+    d.rectangle([x0, cy, x0 + 10, cy + 142], fill=c)
     d.text((x0 + 28, cy + 14), NAME[site].split("  ")[0].upper(), font=f(hel, 17, 1), fill=c)
     d.text((x0 + 28 + d.textlength(NAME[site].split("  ")[0].upper() + "  ", font=f(hel, 17, 1)), cy + 12), NAME[site].split("  ")[1], font=f(cjk, 18), fill=c)
     d.text((x0 + cw - 28 - d.textlength(date, font=f(hel, 17)), cy + 14), date, font=f(hel, 17), fill=(110, 118, 126))
-    ty = cy + 48
-    for ln in wrap(head, f(cjk, 27), cw - 60)[:3]:
-        d.text((x0 + 28, ty), ln, font=f(cjk, 27), fill=INK); ty += 34
-    cy += 148 + gap
+    ty = cy + 46
+    for ln in wrap(head, f(cjk, 25), cw - 56)[:3]:
+        d.text((x0 + 28, ty), ln, font=f(cjk, 25), fill=INK); ty += 33
+    cy += 142 + gap
 d.rectangle([56, 548, W - 56, 551], fill=GOLD)
 d.text((56, 574), "APPLE DAILY · STAND NEWS · CITIZEN NEWS · 2021–2022 CLOSURES", font=f(hel, 21, 1), fill=(60, 68, 76))
 t = "INTERNET ARCHIVE"
