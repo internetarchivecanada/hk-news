@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{% if a.q %}“{{ a.q }}” · {% endif %}{% if a.site in SITES %}{{ SITES[a.site].name }} · {% endif %}Hong Kong's Closed News Sites, Rebuilt{% endblock %}
+{% block main %}
+<main>
+<h1>Hong Kong's Closed News Sites, Rebuilt</h1>
+<p class="lede">Search what <b>Apple Daily</b> (蘋果日報), <b>Stand News</b> (立場新聞) and <b>Citizen News</b> (眾新聞) published. The Wayback Machine saved these pages before the three sites went offline in 2021 and 2022.</p>
+
+<div class="sites">
+{% for k, s in SITES.items() %}{% set d = f.sites.get(k, {}) %}
+ <a class="card{% if a.site == k %} on{% endif %}" style="--c:var(--{{ k }})" href="./?{{ qs({}, site=k) }}" {% if a.site == k %}aria-current="true"{% endif %}>
+  <div><span class="nm">{{ s.name }}</span><span class="zh">{{ s.zh }}</span></div>
+  <div class="n">{{ d.get('total', 0) | n }}</div>
+  <div class="l">article addresses saved · text read for {{ d.get('read', 0) | n }}</div>
+ </a>
+{% endfor %}
+</div>
+
+<form class="f" method="get" action="./" role="search">
+ <label>Search the text (Chinese or English)<input type="search" name="q" value="{{ a.q }}" lang="zh-HK"></label>
+ <label>Site<select name="site"><option value="">All three</option>
+  {% for k, s in SITES.items() %}<option value="{{ k }}"{% if a.site == k %} selected{% endif %}>{{ s.name }}</option>{% endfor %}</select></label>
+ <label>Year<select name="year"><option value="">Any</option>
+  {% set ys = [] %}{% for k, l in f.years.items() %}{% if not a.site or a.site == k %}{% for y, n in l %}{% if y not in ys %}{% set _ = ys.append(y) %}{% endif %}{% endfor %}{% endif %}{% endfor %}
+  {% for y in ys|sort(reverse=true) %}<option value="{{ y }}"{% if a.year == y %} selected{% endif %}>{{ y }}</option>{% endfor %}</select></label>
+ {% if a.site and f.sections.get(a.site) %}
+ <label>Section<select name="section"><option value="">Any</option>
+  {% for sec, n in f.sections[a.site][:40] %}<option value="{{ sec }}"{% if a.section == sec %} selected{% endif %}>{{ sec }}{% if SECTION_ZH.get(sec) %} {{ SECTION_ZH[sec] }}{% endif %}</option>{% endfor %}</select></label>
+ {% endif %}
+ {% if a.writer %}<input type="hidden" name="writer" value="{{ a.writer }}">{% endif %}
+ <label class="chk"><input type="checkbox" name="unread" value="1"{% if a.unread %} checked{% endif %}> Include addresses whose text has not been read yet</label>
+ <button type="submit">Search</button>
+</form>
+
+{% if a.writer %}<div class="note">Showing articles by <b>{{ a.writer }}</b>. <a href="./?{{ qs(a, writer='') }}">Show everyone</a></div>{% endif %}
+<p class="count" role="status">{{ total | n }} {{ 'article' if total == 1 else 'articles' }}{% if a.q %} contain “{{ a.q }}”{% endif %}.
+ {% if not a.unread and not a.q %}Only articles whose headline has been read are listed.{% endif %}</p>
+
+<ol class="res">
+{% for r in rows %}
+ <li style="--c:var(--{{ r.site }})">
+  <div class="t"><span class="tag">{{ SITES[r.site].name }}</span>
+   <a href="{{ wayback(r.ts, r.url) }}" lang="zh-HK">{{ r.title or 'Headline not read yet' }}</a></div>
+  <div class="m">{% if r.date %}{{ r.date.strftime('%B %-d, %Y') }}{% endif %}{% if r.section %} · {{ r.section }}{% endif %}
+   {% if r.byline %} · <a href="./?{{ qs({}, site=r.site, writer=r.byline) }}">{{ r.byline }}</a>{% endif %}
+   · copy saved {{ human_ts(r.ts) }}</div>
+  {% if r.passage %}<div class="p" lang="zh-HK">{{ r.passage }}</div>{% endif %}
+ </li>
+{% else %}
+ <li>Nothing matches. Try fewer words, or tick “Include addresses whose text has not been read yet”.</li>
+{% endfor %}
+</ol>
+
+<nav class="pager" aria-label="Pages">
+ {% if a.page > 1 %}<a href="./?{{ qs(a, page=a.page-1) }}" rel="prev">← Newer page</a>{% endif %}
+ <span>Page {{ a.page }} of {{ pages | n }}</span>
+ {% if a.page < pages %}<a href="./?{{ qs(a, page=a.page+1) }}" rel="next">Next page →</a>{% endif %}
+</nav>
+<p class="note">Each title opens the copy the Wayback Machine saved. Text is read from those copies and used here for searching and short excerpts.</p>
+</main>
+{% endblock %}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/hk-news/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Hong Kong's Closed News Sites, Rebuilt{% endblock %}</title>
+<meta name="description" content="{% block desc %}Search and read what Apple Daily, Stand News and Citizen News published, rebuilt from the copies the Wayback Machine saved before each site went offline.{% endblock %}">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#17212b;--soft:#46525f;--faint:#6d7884;--rule:#dde3e9;--paper:#fff;--wash:#f4f6f8;
+      --head:#17212b;--accent:#a8201a;--accent-d:#7c1511;--link:#0b5394;
+      --apple:#b3261e;--stand:#1f5f8b;--citizen:#2e6b3a}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang HK",Roboto,Helvetica,Arial,sans-serif;
+     color:var(--ink);background:var(--paper);line-height:1.55}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+header.site{background:var(--head);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header.site img{height:40px;width:auto;display:block}
+header.site .ttl{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:.01em}
+header.site nav{margin-left:auto;display:flex;gap:18px}
+header.site nav a{color:#fff;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.stripe{height:5px;background:linear-gradient(90deg,var(--apple) 0 33.3%,var(--stand) 33.3% 66.6%,var(--citizen) 66.6%)}
+main{max-width:1040px;margin:0 auto;padding:28px 22px 80px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:1.3rem;margin:34px 0 10px}
+.lede{font-size:1.1rem;color:var(--soft);margin:0 0 20px;max-width:46em}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 8px}
+.sites a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--rule);border-top:5px solid var(--c);
+  border-radius:10px;padding:14px 16px;background:var(--wash)}
+.sites a.card:hover,.sites a.card.on{background:#fff;box-shadow:0 0 0 2px var(--c)}
+.sites .nm{font-weight:800;font-size:1.1rem}.sites .zh{color:var(--soft);margin-left:6px}
+.sites .n{font-size:1.5rem;font-weight:800;margin-top:4px}
+.sites .l{font-size:.82rem;color:var(--soft)}
+form.f{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px;align-items:end}
+form.f label{display:flex;flex-direction:column;font-size:.8rem;font-weight:700;color:var(--soft);gap:3px}
+form.f input[type=search]{min-width:min(100%,360px);font-size:1rem;padding:9px 11px;border:2px solid #8a96a3;border-radius:8px}
+form.f select{font-size:1rem;padding:9px 8px;border:2px solid #8a96a3;border-radius:8px;background:#fff;max-width:200px}
+form.f button{font-size:1rem;font-weight:800;padding:10px 20px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+form.f button:hover{background:var(--accent-d)}
+.chk{flex-direction:row!important;align-items:center;gap:7px!important;font-size:.9rem!important;font-weight:600!important}
+.count{margin:14px 0;color:var(--soft)}
+ol.res{list-style:none;margin:0;padding:0}
+ol.res li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;color:#fff;background:var(--c);padding:2px 8px;border-radius:4px;letter-spacing:.03em;margin-right:6px;vertical-align:1px}
+.res .t{font-size:1.12rem;font-weight:750;line-height:1.35}
+.res .m{font-size:.86rem;color:var(--soft);margin-top:3px}
+.res .p{margin-top:6px;color:#2b3641}
+mark{background:#ffe38a;padding:0 1px}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0;align-items:center}
+.pager a,.pager span{padding:8px 14px;border:2px solid var(--rule);border-radius:8px;text-decoration:none;font-weight:700}
+.pager a:hover{border-color:var(--link)}
+.note{background:var(--wash);border-left:5px solid var(--accent);padding:12px 16px;border-radius:6px;margin:16px 0;color:var(--soft)}
+table.w{border-collapse:collapse;width:100%}table.w th,table.w td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
+table.w th{font-size:.8rem;color:var(--soft)}
+footer.site{background:var(--wash);border-top:1px solid var(--rule);padding:22px 24px;color:var(--soft);font-size:.9rem}
+footer.site p{margin:4px 0}
+.notice{max-width:52em}
+@media (max-width:640px){html{font-size:17px}header.site{padding:12px 16px}header.site nav{margin-left:0}main{padding:20px 16px 60px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a href="https://archive.org/"><img src="static/internet-archive.png" alt="Internet Archive" width="41" height="40"></a>
+  <a class="ttl" href="./">Hong Kong's Closed News Sites, Rebuilt</a>
+  <nav aria-label="Main"><a href="./">Articles</a><a href="writers">Writers</a><a href="about">About</a></nav>
+</header>
+<div class="stripe" aria-hidden="true"></div>
+{% block main %}{% endblock %}
+<footer class="site">
+  <p>A Wayback Machine Labs experiment, Internet Archive.</p>
+  <p>An independent project; not an official publication of Apple Daily, Stand News or Citizen News, or of any government.</p>
+  <p>Feedback? <a href="mailto:info@archive.org?subject=Hong%20Kong%27s%20Closed%20News%20Sites%2C%20Rebuilt">Email us</a></p>
+  <p>Last updated <time datetime="{{ updated_iso }}">{{ updated_txt }}</time></p>
+</footer>
+</body>
+</html>

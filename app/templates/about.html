@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}About · Hong Kong's Closed News Sites, Rebuilt{% endblock %}
+{% block main %}
+<main class="notice">
+<h1>About this Explorer</h1>
+<p class="lede">Hong Kong's Closed News Sites, Rebuilt lets you search and browse what three independent Hong Kong news sites published, using the pages the Wayback Machine saved while they were online.</p>
+
+<h2>The project</h2>
+<p>Apple Daily, Stand News and Citizen News were among Hong Kong's best-known independent news outlets. All three stopped publishing within about seven months of each other, in 2021 and early 2022. This Explorer gathers the article pages the Wayback Machine holds for each site into one list you can search by words in the story, by year, by section and, for Stand News and Citizen News, by writer. Each result opens the Wayback Machine's own saved copy so you can read the original page.</p>
+<p>This site was made by Claude, an AI model made by Anthropic, working in Claude Code at the direction of Mark Graham (Internet Archive). Mark Graham decided what it should be and what it should cover; Claude did the research and wrote the code.</p>
+
+<h2>Why these three sites</h2>
+<p>The Guardian reported that the Hong Kong government and police forced these closures using national security laws and a colonial-era sedition law. As reported there:</p>
+<ul>
+<li><b>Apple Daily</b> closed in June 2021. National security police raided its newsroom, arrested founder Jimmy Lai and several senior executives on charges of “collusion with foreign forces”, and froze HK$18 million of the company's assets. Unable to pay staff or other costs, the paper shut down.</li>
+<li><b>Stand News</b> closed in December 2021, when more than 200 national security police raided its office, arrested seven current and former editors and board members on suspicion of “conspiracy to publish seditious publications”, and froze HK$61 million in assets. It stopped operating the same day.</li>
+<li><b>Citizen News</b> closed in January 2022, days later. It was not raided; its founders shut it down because they feared for their staff's safety after the Stand News arrests.</li>
+</ul>
+<p>We have not checked those accounts independently. This Explorer shows only what the saved pages say.</p>
+
+<h2>Source of the material</h2>
+<p>Every address, date and word on the article lists comes from copies in the <a href="https://web.archive.org/">Wayback Machine</a> at the <a href="https://archive.org/">Internet Archive</a>. The list of saved addresses comes from the Wayback Machine's capture index. The headline, date, writer and text are then read from the saved copy of each page. For each article we read the newest copy saved on or before the site's last days (Apple Daily 25 June 2021, Stand News 29 December 2021, Citizen News 4 January 2022); if there is none, the earliest copy. Nothing here comes from any other archive.</p>
+<table class="w"><thead><tr><th>Site</th><th>Saved on the Wayback Machine at</th><th>Article addresses</th><th>Text read so far</th><th>Dates seen on articles</th></tr></thead><tbody>
+{% for k, s in SITES.items() %}{% set d = f.sites.get(k, {}) %}
+<tr><td>{{ s.name }} {{ s.zh }}</td><td>{{ s.host }}</td><td>{{ d.get('total', 0) | n }}</td><td>{{ d.get('read', 0) | n }}</td><td>{{ d.get('first') or '—' }} to {{ d.get('last') or '—' }}</td></tr>
+{% endfor %}</tbody></table>
+
+<h2>Dates covered</h2>
+<p>The oldest and newest article dates are in the table above. They come from the address (Apple Daily) or from the page itself once it has been read, so they will move as more pages are read. Apple Daily's older address, hk.apple.nextmedia.com, which served the paper before its 2017 redesign, is not yet included.</p>
+
+<h2>Topics covered</h2>
+<p>News, local and international politics, China, finance, entertainment, sports, columns and opinion, as each site published them.</p>
+
+<h2>When the numbers were taken</h2>
+<p>Counts are live. The pages are read in the background, all of Stand News and Citizen News first and then Apple Daily, newest first, so “text read so far” grows over time. The footer shows when the last page was read. Until a page is read, its headline is unknown, so the lists show only articles whose headline has been read unless you tick the box to include the rest.</p>
+
+<h2>What is left out</h2>
+<ul>
+<li>Articles the Wayback Machine did not save. A saved address is not proof the page held the whole article; some copies hold no article text.</li>
+<li>Pictures, video, reader comments, search pages and other pages that are not articles.</li>
+<li>Apple Daily's Taiwan edition, which is a different paper.</li>
+<li>The full text of articles: it is used for searching and short excerpts. Read the whole article on the Wayback Machine copy that each result links to.</li>
+<li>Anything the sites published after they closed.</li>
+</ul>
+
+<h2>How it was built</h2>
+<p>Written in Python with Flask and PostgreSQL. Python programs pull the capture index from the Wayback Machine, read each saved page, and index the text. Because Postgres has no Chinese word splitter, Chinese text is searched in two-character pieces, so a search matches only where its pieces appear in sequence.</p>
+
+<h2>Web archives</h2>
+<p>Web archives are welcome to capture this site. If your crawler has trouble capturing it, contact <a href="mailto:info@archive.org">info@archive.org</a>.</p>
+</main>
+{% endblock %}
