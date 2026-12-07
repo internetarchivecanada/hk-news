@@ -20,10 +20,12 @@
 
 <h2>Source of the material</h2>
 <p>Every address, date and word on the article lists comes from copies in the <a href="https://web.archive.org/">Wayback Machine</a> at the <a href="https://archive.org/">Internet Archive</a>. The list of saved addresses comes from the Wayback Machine's capture index. The headline, date, writer and text are then read from the saved copy of each page. For each article we read the newest copy saved on or before the site's last days (Apple Daily 25 June 2021, Stand News 29 December 2021, Citizen News 4 January 2022); if there is none, the earliest copy. Nothing here comes from any other archive.</p>
-<table class="w"><thead><tr><th>Site</th><th>Saved on the Wayback Machine at</th><th>Article addresses</th><th>Text read so far</th><th>Dates seen on articles</th></tr></thead><tbody>
+<div class="tw" role="region" aria-label="Counts for each site" tabindex="0">
+<table class="w"><thead><tr><th scope="col">Site</th><th scope="col">Saved on the Wayback Machine at</th><th scope="col">Article addresses</th><th scope="col">Text read so far</th><th scope="col">Dates seen on articles</th></tr></thead><tbody>
 {% for k, s in SITES.items() %}{% set d = f.sites.get(k, {}) %}
-<tr><td>{{ s.name }} {{ s.zh }}</td><td>{{ s.host }}</td><td>{{ d.get('total', 0) | n }}</td><td>{{ d.get('read', 0) | n }}</td><td>{{ d.get('first') or '—' }} to {{ d.get('last') or '—' }}</td></tr>
+<tr><td>{{ s.name }} <span lang="zh-HK">{{ s.zh }}</span></td><td>{{ s.host }}</td><td>{{ d.get('total', 0) | n }}</td><td>{{ d.get('read', 0) | n }}</td><td>{{ d.get('first') or '—' }} to {{ d.get('last') or '—' }}</td></tr>
 {% endfor %}</tbody></table>
+</div>
 
 <h2>Dates covered</h2>
 <p>The oldest and newest article dates are in the table above. They come from the address (Apple Daily) or from the page itself once it has been read, so they will move as more pages are read. Apple Daily's older address, hk.apple.nextmedia.com, which served the paper before its 2017 redesign, is not yet included.</p>

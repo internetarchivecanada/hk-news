@@ -8,7 +8,7 @@
 <div class="sites">
 {% for k, s in SITES.items() %}{% set d = f.sites.get(k, {}) %}
  <a class="card{% if a.site == k %} on{% endif %}" style="--c:var(--{{ k }})" href="./?{{ qs({}, site=k) }}" {% if a.site == k %}aria-current="true"{% endif %}>
-  <div><span class="nm">{{ s.name }}</span><span class="zh">{{ s.zh }}</span></div>
+  <div><span class="nm">{{ s.name }}</span><span class="zh" lang="zh-HK">{{ s.zh }}</span></div>
   <div class="n">{{ d.get('total', 0) | n }}</div>
   <div class="l">article addresses saved · text read for {{ d.get('read', 0) | n }}</div>
  </a>
@@ -24,7 +24,7 @@
   {% for y in ys|sort(reverse=true) %}<option value="{{ y }}"{% if a.year == y %} selected{% endif %}>{{ y }}</option>{% endfor %}</select></label>
  {% if a.site and f.sections.get(a.site) %}
  <label>Section<select name="section"><option value="">Any</option>
-  {% for sec, n in f.sections[a.site][:40] %}<option value="{{ sec }}"{% if a.section == sec %} selected{% endif %}>{{ sec }}{% if SECTION_ZH.get(sec) %} {{ SECTION_ZH[sec] }}{% endif %}</option>{% endfor %}</select></label>
+  {% for sec, n in f.sections[a.site][:40] %}<option value="{{ sec }}"{% if a.section == sec %} selected{% endif %}>{{ sec }}{% if SECTION_ZH.get(sec) %} <span lang="zh-HK">{{ SECTION_ZH[sec] }}</span>{% endif %}</option>{% endfor %}</select></label>
  {% endif %}
  {% if a.writer %}<input type="hidden" name="writer" value="{{ a.writer }}">{% endif %}
  <label class="chk"><input type="checkbox" name="unread" value="1"{% if a.unread %} checked{% endif %}> Include addresses whose text has not been read yet</label>
@@ -41,7 +41,7 @@
   <div class="t"><span class="tag">{{ SITES[r.site].name }}</span>
    <a href="{{ wayback(r.ts, r.url) }}" lang="zh-HK">{{ r.title or 'Headline not read yet' }}</a></div>
   <div class="m">{% if r.date %}{{ r.date.strftime('%B %-d, %Y') }}{% endif %}{% if r.section %} · {{ r.section }}{% endif %}
-   {% if r.byline %} · <a href="./?{{ qs({}, site=r.site, writer=r.byline) }}">{{ r.byline }}</a>{% endif %}
+   {% if r.byline %} · <a href="./?{{ qs({}, site=r.site, writer=r.byline) }}" lang="zh-HK">{{ r.byline }}</a>{% endif %}
    · copy saved {{ human_ts(r.ts) }}</div>
   {% if r.passage %}<div class="p" lang="zh-HK">{{ r.passage }}</div>{% endif %}
  </li>
