@@ -12,7 +12,7 @@ import threading
 import datetime
 from urllib.parse import urlencode
 from markupsafe import Markup, escape
-from flask import Flask, jsonify, render_template, request, Response, abort
+from flask import Flask, jsonify, render_template, request, Response
 
 from common import connect, SITES, search_tokens
 
@@ -100,14 +100,17 @@ def facets():
 def build_where(a):
     w, args = [], []
     if a["site"] in SITES:
-        w.append("site = %s"); args.append(a["site"])
+        w.append("site = %s")
+        args.append(a["site"])
     if a["year"]:
         w.append("pub_date >= %s AND pub_date < %s")
         args += [datetime.date(a["year"], 1, 1), datetime.date(a["year"] + 1, 1, 1)]
     if a["section"]:
-        w.append("section = %s"); args.append(a["section"])
+        w.append("section = %s")
+        args.append(a["section"])
     if a["writer"]:
-        w.append("byline = %s"); args.append(a["writer"])
+        w.append("byline = %s")
+        args.append(a["writer"])
     toks = search_tokens(a["q"])
     if toks:
         w.append("tsv @@ to_tsquery('simple', %s)")
@@ -124,30 +127,35 @@ def args_from_request():
         page = max(1, int(g.get("page", "1")))
     except ValueError:
         year, page = None, 1
+    if year is not None and not 1990 <= year <= 2100:
+        year = None
     return {"site": g.get("site", ""), "q": g.get("q", "").strip()[:200], "year": year,
             "section": g.get("section", "")[:40], "writer": g.get("writer", "")[:60],
             "unread": g.get("unread") == "1", "page": min(page, 400)}
 
 
 def passage(body, q, width=70):
+    """A short excerpt around the first search word, with every word marked.
+    The raw text is cut on the search words and each piece is escaped on its own,
+    so a word can never match inside an entity or a tag we added."""
     if not body:
         return None
-    toks = [t for t in re.findall(r"[㐀-鿿]+|[A-Za-z0-9]+", q or "")]
-    pos = -1
-    hit = ""
-    for t in toks:
-        pos = body.lower().find(t.lower())
-        if pos >= 0:
-            hit = t
-            break
-    if pos < 0:
+    toks = sorted({t for t in re.findall(r"[\u3400-\u9fff]+|[A-Za-z0-9]+", q or "")}, key=len, reverse=True)
+    if not toks:
         return escape(body[:160] + ("…" if len(body) > 160 else ""))
-    a, b = max(0, pos - width), min(len(body), pos + len(hit) + width)
+    rx = re.compile("|".join(re.escape(t) for t in toks), re.I)
+    m = rx.search(body)
+    if not m:
+        return escape(body[:160] + ("…" if len(body) > 160 else ""))
+    a, b = max(0, m.start() - width), min(len(body), m.end() + width)
     seg = body[a:b]
-    out = escape(seg)
-    for t in toks:
-        out = Markup(re.sub("(" + re.escape(str(escape(t))) + ")", r"<mark>\1</mark>", str(out), flags=re.I))
-    return Markup(("… " if a else "") + str(out) + (" …" if b < len(body) else ""))
+    out, last = [], 0
+    for h in rx.finditer(seg):
+        out.append(str(escape(seg[last:h.start()])))
+        out.append("<mark>" + str(escape(h.group(0))) + "</mark>")
+        last = h.end()
+    out.append(str(escape(seg[last:])))
+    return Markup(("… " if a else "") + "".join(out) + (" …" if b < len(body) else ""))
 
 
 def run_query(a):
@@ -237,7 +245,10 @@ def sitemap():
 def nf(_e):
     if request.path.startswith(("/static/", "/api/")):
         return Response("", 404)
-    return app.redirect(request.headers.get("X-Forwarded-Prefix", "") + "/", 302)
+    prefix = request.headers.get("X-Forwarded-Prefix", "")
+    if not re.fullmatch(r"/[A-Za-z0-9_-]*", prefix):
+        prefix = ""
+    return app.redirect(prefix + "/", 302)
 
 
 if __name__ == "__main__":
