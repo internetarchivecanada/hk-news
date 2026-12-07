@@ -8,7 +8,6 @@ Safe to re-run: new articles are added and counts refreshed; text is untouched.
 import sys
 import glob
 import os
-import io
 from common import connect, ensure_schema, classify, CUTOFF
 
 DIR = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/tmp/hk-news-build/cdx")

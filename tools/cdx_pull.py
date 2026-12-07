@@ -5,7 +5,11 @@ Keeps one line per address that has at least one HTTP 200 HTML copy
 (first and last copy dates are recorded). Resumable: one file per host per page.
 Standard library only (the studio runs Python 3.9).
 """
-import os, sys, time, urllib.request, urllib.parse
+import os
+import sys
+import time
+import urllib.request
+import urllib.parse
 
 HOSTS = sys.argv[1:] or [
     "hk.appledaily.com", "appledaily.com.hk", "hk.apple.nextmedia.com",
@@ -21,7 +25,7 @@ def get(url, tries=6):
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=180) as r:
                 return r.read().decode("utf-8", "replace")
-        except Exception as e:
+        except Exception:
             time.sleep(5 * (i + 1))
     raise RuntimeError("giving up on " + url)
 

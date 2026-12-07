@@ -9,7 +9,6 @@ Resumable: a row with body_state NULL is still to do. ok = text recovered;
 none = copy read but no article text in it; missing = the copy could not be played back;
 error = a temporary failure (will be retried by `requeue errors`).
 """
-import sys
 import time
 import argparse
 import threading
@@ -50,7 +49,7 @@ def one(row):
     rid, site, ts, url = row
     try:
         r = get_page(ts, url)
-    except Exception as e:  # noqa: BLE001
+    except Exception:  # noqa: BLE001
         return rid, "error", {}
     if r.status_code in (403, 404, 410):
         return rid, "missing", {}
